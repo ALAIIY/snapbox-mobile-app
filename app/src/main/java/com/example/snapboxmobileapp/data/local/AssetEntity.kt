@@ -4,8 +4,8 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
-enum class AssetStatus { AVAILABLE, CHECKED_OUT, IN_REPAIR }
-enum class AssetCondition { GOOD, FAIR, DAMAGED }
+enum class AssetStatus { AVAILABLE, CHECKED_OUT, STORED, UNUSABLE }
+enum class AssetCondition { GOOD, FAIR, NEEDS_REPAIR, DAMAGED }
 
 @Entity(tableName = "categories", indices = [Index("name", unique = true)])
 data class CategoryEntity(
