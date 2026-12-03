@@ -64,3 +64,34 @@ interface AssignmentDao {
               WHERE id = :id""")
     suspend fun close(id: Long, time: Long, condition: AssetCondition)
 }
+
+data class HolderListItem(
+    val id: Long,
+    val firstName: String,
+    val lastName: String,
+    val email: String?,
+    val ministry: String?,
+    val contactNumber: String?,
+    val assetCount: Int
+)
+
+@Dao
+interface HolderDao {
+    @Query("""
+        SELECT h.id, h.firstName, h.lastName, h.email, h.ministry, h.contactNumber,
+               (SELECT COUNT(*) FROM assignments s WHERE s.holderId = h.id AND s.returnedAt IS NULL) AS assetCount
+        FROM holders h
+        ORDER BY h.lastName, h.firstName
+    """)
+    fun observeHolders(): Flow<List<HolderListItem>>
+
+    @Upsert suspend fun upsert(holder: HolderEntity): Long
+
+    @Query("SELECT COUNT(*) FROM holders")
+    suspend fun getCount(): Int
+}
+
+@Dao
+interface CategoryDao {
+    @Upsert suspend fun upsert(category: CategoryEntity): Long
+}

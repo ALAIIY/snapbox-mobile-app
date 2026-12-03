@@ -17,4 +17,6 @@ import androidx.room.RoomDatabase
 abstract class AppDatabase : RoomDatabase() {
     abstract fun assetDao(): AssetDao
     abstract fun assignmentDao(): AssignmentDao
+    abstract fun holderDao(): HolderDao
+    abstract fun categoryDao(): CategoryDao
 }

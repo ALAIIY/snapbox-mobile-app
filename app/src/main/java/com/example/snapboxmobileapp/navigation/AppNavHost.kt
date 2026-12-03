@@ -12,6 +12,7 @@ import androidx.navigation.compose.composable
 import com.example.snapboxmobileapp.data.local.AppDatabase
 import com.example.snapboxmobileapp.screens.ActivitiesScreen
 import com.example.snapboxmobileapp.screens.CustodianScreen
+import com.example.snapboxmobileapp.screens.CustodianViewModel
 import com.example.snapboxmobileapp.screens.HomeScreen
 import com.example.snapboxmobileapp.screens.InventoryScreen
 import com.example.snapboxmobileapp.screens.InventoryViewModel
@@ -47,6 +48,16 @@ fun AppNavHost(
 
         composable(Route.Activities.path) { ActivitiesScreen() }
         composable(Route.Menu.path) { MenuScreen() }
-        composable(CUSTODIAN_ROUTE) { CustodianScreen() }
+        composable(CUSTODIAN_ROUTE) {
+            val vm: CustodianViewModel = viewModel(
+                factory = viewModelFactory { initializer { CustodianViewModel(db.holderDao()) } }
+            )
+            CustodianScreen(
+                viewModel = vm,
+                onOpenInventory = { navController.popBackStack() },
+                onCustodianClick = { /* custodian detail later */ },
+                contentPadding = contentPadding
+            )
+        }
     }
 }

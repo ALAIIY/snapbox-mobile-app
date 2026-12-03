@@ -13,10 +13,14 @@ import androidx.compose.runtime.setValue
 import androidx.navigation.compose.rememberNavController
 import androidx.room.Room
 import com.example.snapboxmobileapp.data.local.AppDatabase
+import com.example.snapboxmobileapp.data.populateSampleDataIfNeeded
 import com.example.snapboxmobileapp.navigation.AppNavHost
 import com.example.snapboxmobileapp.navigation.BottomNavBar
 import com.example.snapboxmobileapp.navigation.ScannerSheet
 import com.example.snapboxmobileapp.ui.theme.SnapBoxTheme
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
 
@@ -30,6 +34,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        lifecycleScope.launch(Dispatchers.IO) {
+            populateSampleDataIfNeeded(db)
+        }
         setContent {
             SnapBoxTheme {
                 val navController = rememberNavController()
