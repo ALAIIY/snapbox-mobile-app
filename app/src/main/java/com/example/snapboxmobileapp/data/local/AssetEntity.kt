@@ -25,6 +25,7 @@ data class CategoryEntity(
 )
 data class AssetEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val name: String = "",
     val labelCode: String? = null,          // set by Encode mode, e.g. "SAM-00123"
     val unitNumber: String,
     val categoryId: Long? = null,

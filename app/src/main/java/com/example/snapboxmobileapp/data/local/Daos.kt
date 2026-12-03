@@ -6,6 +6,16 @@ import androidx.room.Query
 import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 
+data class AssetListItem(
+    val id: Long,
+    val name: String,
+    val labelCode: String?,
+    val status: AssetStatus,
+    val condition: AssetCondition,
+    val location: String?,
+    val categoryName: String?,
+    val holderName: String?
+)
 @Dao
 interface AssetDao {
     // View / Check in / Check out / Verify all start with a lookup
@@ -27,7 +37,21 @@ interface AssetDao {
 
     @Query("UPDATE assets SET status = :status WHERE id = :assetId")
     suspend fun setStatus(assetId: Long, status: AssetStatus)
+
+    @Query("""
+    SELECT a.id, a.name, a.labelCode, a.status, a.condition, a.location,
+           c.name AS categoryName,
+           (h.firstName || ' ' || h.lastName) AS holderName
+    FROM assets a
+    LEFT JOIN categories c ON c.id = a.categoryId
+    LEFT JOIN assignments s ON s.assetId = a.id AND s.returnedAt IS NULL
+    LEFT JOIN holders h ON h.id = s.holderId
+    WHERE a.isArchived = 0
+    ORDER BY a.name
+""")
+    fun observeListItems(): Flow<List<AssetListItem>>
 }
+
 
 @Dao
 interface AssignmentDao {
