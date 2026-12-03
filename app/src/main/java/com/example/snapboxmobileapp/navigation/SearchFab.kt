@@ -26,9 +26,9 @@ import com.example.snapboxmobileapp.ui.theme.TextPrimary
 
 @Composable
 fun ScannerButton(
-    selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    selected: Boolean = false,
+    onClick: () -> Unit = {}
 ) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()

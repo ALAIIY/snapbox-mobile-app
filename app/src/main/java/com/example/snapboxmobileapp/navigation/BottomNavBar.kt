@@ -36,7 +36,7 @@ import com.example.snapboxmobileapp.ui.theme.SurfaceColor
 import com.example.snapboxmobileapp.ui.theme.TextPrimary
 
 @Composable
-fun BottomNavBar(navController: NavController) {
+fun BottomNavBar(navController: NavController, scannerOpen: Boolean, onScannerClick: () -> Unit) {
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
 
     fun go(path: String) {
@@ -74,8 +74,8 @@ fun BottomNavBar(navController: NavController) {
         }
 
         ScannerButton(
-            selected = currentRoute == "scanner",
-            onClick = { go("scanner") },
+            selected = scannerOpen,
+            onClick = onScannerClick,
             modifier = Modifier.align(Alignment.TopCenter)
         )
     }
