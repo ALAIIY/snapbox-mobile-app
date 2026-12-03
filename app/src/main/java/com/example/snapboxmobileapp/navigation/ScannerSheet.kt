@@ -44,10 +44,14 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.BottomSheetDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.core.content.ContextCompat
+import com.example.snapboxmobileapp.ui.theme.CapsText
+import com.example.snapboxmobileapp.ui.theme.TextMuted
 
 private enum class ScannerStep { Scan, CheckOut }
 
@@ -63,7 +67,7 @@ fun ScannerSheet(onDismiss: () -> Unit) {
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         containerColor = TextPrimary,
-        dragHandle = { BottomSheetDefaults.DragHandle(color = Bg) }
+        dragHandle = { BottomSheetDefaults.DragHandle(color = SurfaceColor) }
     ) {
         Column(
             modifier = Modifier
@@ -78,7 +82,7 @@ fun ScannerSheet(onDismiss: () -> Unit) {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
+                CapsText(
                     text = if (step == ScannerStep.Scan) "Scan an asset label" else "Check out",
                     style = MaterialTheme.typography.titleMedium,
                     color = Bg,
@@ -96,11 +100,13 @@ fun ScannerSheet(onDismiss: () -> Unit) {
                         // View / Encode / Check in / Verify: handle with `scanned` here
                     }
                 )
+
                 ScannerStep.CheckOut -> CheckOutStep(
                     onCancel = { step = ScannerStep.Scan },
                     onConfirm = onDismiss
                 )
             }
+
         }
     }
 }
@@ -178,6 +184,15 @@ private fun ScanStep(
             modifier = Modifier.align(Alignment.CenterEnd).padding(end = 12.dp)
         )
     }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        HorizontalDivider(modifier = Modifier.weight(1f), color = SurfaceColor.copy(alpha = 0.4f))
+        Text("or type the ID", style = MaterialTheme.typography.bodyMedium, color = SurfaceColor)
+        HorizontalDivider(modifier = Modifier.weight(1f), color = SurfaceColor.copy(alpha = 0.4f))
+    }
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -190,6 +205,16 @@ private fun ScanStep(
             placeholder = { Text("SAM-00123 or 00123") },
             singleLine = true,
             shape = RoundedCornerShape(30.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = SurfaceColor,
+                unfocusedContainerColor = SurfaceColor,
+                focusedBorderColor = Accent,
+                unfocusedBorderColor = Color.Transparent,
+                focusedTextColor = TextPrimary,
+                unfocusedTextColor = TextPrimary,
+                unfocusedPlaceholderColor = TextMuted,
+                focusedPlaceholderColor = TextMuted
+            ),
             modifier = Modifier.weight(1f)
         )
         Button(

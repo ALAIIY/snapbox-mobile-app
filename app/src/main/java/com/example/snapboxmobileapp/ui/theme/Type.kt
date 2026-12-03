@@ -11,11 +11,11 @@ import androidx.compose.ui.unit.sp
 import com.example.snapboxmobileapp.R
 
 val Inter = FontFamily(
-    Font(R.font.inter_18pt_regular, FontWeight.Normal),
-    Font(R.font.inter_18pt_medium, FontWeight.Medium),
-    Font(R.font.inter_18pt_semi_bold, FontWeight.SemiBold),
-    Font(R.font.inter_18pt_bold, FontWeight.Bold),
-    Font(R.font.inter_18pt_light_italic, FontWeight.Light, FontStyle.Italic)
+    Font(R.font.inter_24pt_regular, FontWeight.Normal),
+    Font(R.font.inter_24pt_medium, FontWeight.Medium),
+    Font(R.font.inter_24pt_semi_bold, FontWeight.SemiBold),
+    Font(R.font.inter_24pt_bold, FontWeight.Bold),
+    Font(R.font.inter_24pt_light_italic, FontWeight.Light, FontStyle.Italic)
 )
 
 val Typography = Typography(

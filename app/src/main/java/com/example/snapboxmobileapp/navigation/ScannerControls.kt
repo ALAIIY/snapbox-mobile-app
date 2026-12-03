@@ -44,6 +44,10 @@ import com.example.snapboxmobileapp.ui.theme.Border
 import com.example.snapboxmobileapp.ui.theme.SurfaceColor
 import com.example.snapboxmobileapp.ui.theme.TextPrimary
 import kotlin.math.roundToInt
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.AnimatedVisibility
 
 @Composable
 fun ModeSelector(
@@ -86,15 +90,18 @@ fun ModeSelector(
         // Labels: one pill when idle, all five while dragging
         Box(Modifier.height(trackHeight)) {
             modes.forEachIndexed { i, mode ->
-                val isSelected = mode == selected
-                if (dragging || isSelected) {
+                androidx.compose.animation.AnimatedVisibility(
+                    visible = dragging,
+                    enter = fadeIn(tween(150)),
+                    exit = fadeOut(tween(250)),
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .offset(y = inset + step * i - pillHeight / 2)
+                ) {
                     ModePill(
                         mode = mode,
-                        highlighted = dragging && isSelected,
-                        scale = scale,
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .offset(y = inset + step * i - pillHeight / 2)
+                        highlighted = mode == selected,
+                        scale = scale
                     )
                 }
             }
