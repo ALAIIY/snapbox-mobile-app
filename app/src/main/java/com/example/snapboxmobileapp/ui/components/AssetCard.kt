@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.snapboxmobileapp.data.local.AssetListItem
 import com.example.snapboxmobileapp.data.local.AssetStatus
-import com.example.snapboxmobileapp.ui.theme.Bg
+import com.example.snapboxmobileapp.ui.theme.SurfaceColor
 import com.example.snapboxmobileapp.ui.theme.IconTile
 import com.example.snapboxmobileapp.ui.theme.TextMuted
 import com.example.snapboxmobileapp.ui.theme.TextPrimary
@@ -46,7 +46,7 @@ fun AssetCard(item: AssetListItem, onClick: () -> Unit, modifier: Modifier = Mod
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
-            .background(Bg)
+            .background(SurfaceColor)
             .clickable(onClick = onClick)
             .padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),

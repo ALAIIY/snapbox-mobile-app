@@ -23,7 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.snapboxmobileapp.ui.theme.Accent
 import com.example.snapboxmobileapp.ui.theme.CapsText
-import com.example.snapboxmobileapp.ui.theme.Bg
+import com.example.snapboxmobileapp.ui.theme.SurfaceColor
 import com.example.snapboxmobileapp.ui.theme.TextPrimary
 
 @Composable
@@ -37,7 +37,7 @@ fun SegmentedTabs(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(50))
-            .background(Bg)
+            .background(SurfaceColor)
             .padding(4.dp)
     ) {
         options.forEachIndexed { i, label ->
@@ -75,7 +75,7 @@ fun FilterChips(
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
-                    .background(if (selected) TextPrimary else Bg)
+                    .background(if (selected) TextPrimary else SurfaceColor)
                     .then(if (selected) Modifier.border(1.5.dp, Accent, RoundedCornerShape(50)) else Modifier)
                     .clickable { onSelect(i) }
                     .padding(horizontal = 16.dp, vertical = 10.dp)

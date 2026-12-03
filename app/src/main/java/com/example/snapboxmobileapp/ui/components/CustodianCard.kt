@@ -26,7 +26,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.snapboxmobileapp.data.local.HolderListItem
-import com.example.snapboxmobileapp.ui.theme.Bg
+import com.example.snapboxmobileapp.ui.theme.SurfaceColor
 import com.example.snapboxmobileapp.ui.theme.IconTile
 import com.example.snapboxmobileapp.ui.theme.TextMuted
 import com.example.snapboxmobileapp.ui.theme.TextPrimary
@@ -52,7 +52,7 @@ fun CustodianCard(item: HolderListItem, onClick: () -> Unit, modifier: Modifier 
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
-            .background(Bg)
+            .background(SurfaceColor)
             .padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
